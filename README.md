@@ -249,7 +249,7 @@ Os diretórios de relatórios e resultados são gerados durante a execução dos
 
 **Resultado geral: todos os testes e verificações locais passaram.**
 
-A execução remota do GitHub Actions após as últimas alterações ainda precisa ser conferida.
+A execução remota do GitHub Actions foi validada com sucesso no Pull Request. Todos os jobs (API Tests, E2E Tests, Code Quality e Test Summary) finalizaram com sucesso.
 
 ## 9. Limitações e melhorias futuras
 
@@ -293,7 +293,7 @@ Com mais tempo disponível, algumas evoluções poderiam ampliar a robustez e a 
 - [x] Pipeline CI/CD configurado.
 - [x] ESLint e Prettier configurados.
 - [x] Suíte completa validada localmente.
-- [ ] Execução final do GitHub Actions validada remotamente.
+- [x] Execução final do GitHub Actions validada remotamente.
 
 ---
 

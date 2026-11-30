@@ -12,16 +12,23 @@
     "test:e2e:login": "cucumber-js --config cucumber.js --tags \"@login\"",
     "test:e2e:checkout": "cucumber-js --config cucumber.js --tags \"@checkout\"",
     "test": "npm run test:api && npm run test:e2e",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
     "report:api": "playwright show-report reports/api-html",
     "report:e2e": "node scripts/open-cucumber-report.js"
   },
   "devDependencies": {
     "@cucumber/cucumber": "^11.3.0",
+    "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.56.1",
     "ajv": "^8.20.0",
     "ajv-formats": "^3.0.1",
     "cross-env": "^7.0.3",
-    "dotenv": "^16.4.7"
+    "dotenv": "^16.4.7",
+    "eslint": "^10.16.0",
+    "globals": "^17.14.0",
+    "prettier": "^3.10.1"
   },
   "dependencies": {
     "playwright": "^1.56.1"

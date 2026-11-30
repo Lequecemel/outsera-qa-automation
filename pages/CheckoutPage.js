@@ -4,7 +4,7 @@ class CheckoutPage {
   }
   firstNameField() {
     return this.page.locator('[data-test="firstName"]');
-}
+  }
   async fillCustomerInformation(firstName, lastName, postalCode) {
     await this.page.locator('[data-test="firstName"]').fill(firstName);
     await this.page.locator('[data-test="lastName"]').fill(lastName);
@@ -17,13 +17,13 @@ class CheckoutPage {
     await this.page.locator('[data-test="finish"]').click();
   }
   summaryInfo() {
-    return this.page.locator('.summary_info');
+    return this.page.locator(".summary_info");
   }
   errorMessage() {
     return this.page.locator('[data-test="error"]');
   }
   confirmation() {
-    return this.page.locator('.complete-header');
+    return this.page.locator(".complete-header");
   }
 }
 module.exports = { CheckoutPage };

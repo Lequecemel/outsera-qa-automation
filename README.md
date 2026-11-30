@@ -130,12 +130,12 @@ O workflow definido em `.github/workflows/ci.yml` é executado em pushes para `m
 
 ## Comandos úteis
 
-| Comando | Finalidade |
-|---|---|
-| `npm run test:api` | Executa os testes de API e gera relatórios do Playwright |
-| `npm run test:e2e` | Executa os cenários Cucumber em modo headless |
-| `npm run test:e2e:headed` | Executa os cenários Cucumber com o navegador visível |
-| `npm run report:api` | Abre o relatório HTML do Playwright |
+| Comando                   | Finalidade                                               |
+| ------------------------- | -------------------------------------------------------- |
+| `npm run test:api`        | Executa os testes de API e gera relatórios do Playwright |
+| `npm run test:e2e`        | Executa os cenários Cucumber em modo headless            |
+| `npm run test:e2e:headed` | Executa os cenários Cucumber com o navegador visível     |
+| `npm run report:api`      | Abre o relatório HTML do Playwright                      |
 
 ## Checklist do desafio técnico
 

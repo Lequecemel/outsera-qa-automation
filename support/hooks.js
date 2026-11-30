@@ -1,14 +1,14 @@
-require('dotenv').config();
+require("dotenv").config();
 
 const {
   BeforeAll,
   AfterAll,
   Before,
   After,
-  setDefaultTimeout
-} = require('@cucumber/cucumber');
+  setDefaultTimeout,
+} = require("@cucumber/cucumber");
 
-const { chromium } = require('playwright');
+const { chromium } = require("playwright");
 
 let browser;
 
@@ -17,7 +17,7 @@ setDefaultTimeout(30 * 1000);
 // Abre o navegador uma única vez por execução
 BeforeAll(async function () {
   browser = await chromium.launch({
-    headless: process.env.HEADLESS !== 'false'
+    headless: process.env.HEADLESS !== "false",
   });
 });
 
@@ -30,15 +30,15 @@ Before(async function () {
 
 // Anexa screenshot ao relatório quando o cenário falha
 After(async function (scenario) {
-  if (scenario.result?.status === 'FAILED' && this.page) {
+  if (scenario.result?.status === "FAILED" && this.page) {
     try {
       const screenshot = await this.page.screenshot({
-        fullPage: true
+        fullPage: true,
       });
 
-      await this.attach(screenshot, 'image/png');
+      await this.attach(screenshot, "image/png");
     } catch (error) {
-      console.error('Failed to capture screenshot:', error);
+      console.error("Failed to capture screenshot:", error);
     }
   }
 

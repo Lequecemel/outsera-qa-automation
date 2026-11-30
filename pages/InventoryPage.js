@@ -4,23 +4,23 @@ class InventoryPage {
   }
 
   title() {
-    return this.page.locator('.title');
+    return this.page.locator(".title");
   }
 
   async addFirstProductToCart() {
     await this.page
-      .locator('.inventory_item')
+      .locator(".inventory_item")
       .first()
-      .locator('button')
+      .locator("button")
       .click();
   }
 
   async openCart() {
-    await this.page.locator('.shopping_cart_link').click();
+    await this.page.locator(".shopping_cart_link").click();
   }
 
   cartBadge() {
-    return this.page.locator('.shopping_cart_badge');
+    return this.page.locator(".shopping_cart_badge");
   }
 }
 

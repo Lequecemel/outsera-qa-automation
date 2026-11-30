@@ -1,6 +1,11 @@
-const { setWorldConstructor, World } = require('@cucumber/cucumber');
+const { setWorldConstructor, World } = require("@cucumber/cucumber");
 class CustomWorld extends World {
-  constructor(options) { super(options); this.browser = null; this.context = null; this.page = null; }
+  constructor(options) {
+    super(options);
+    this.browser = null;
+    this.context = null;
+    this.page = null;
+  }
 }
 setWorldConstructor(CustomWorld);
 module.exports = { CustomWorld };

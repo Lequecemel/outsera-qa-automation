@@ -1,5 +1,5 @@
-﻿const Ajv = require('ajv');
-const addFormats = require('ajv-formats');
+﻿const Ajv = require("ajv");
+const addFormats = require("ajv-formats");
 
 const ajv = new Ajv({ allErrors: true });
 addFormats(ajv);
@@ -11,8 +11,8 @@ function validateSchema(schema, data) {
   if (!isValid) {
     throw new Error(
       `Schema validation failed:\n${ajv.errorsText(validate.errors, {
-        separator: '\n'
-      })}`
+        separator: "\n",
+      })}`,
     );
   }
 

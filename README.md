@@ -1,48 +1,66 @@
 # Automação de QA — Outsera
 
-Projeto de automação de testes de API e End-to-End (E2E) desenvolvido para o desafio técnico de QA da Outsera. Demonstra métodos HTTP, validações positivas e negativas, cenários BDD com Cucumber, Page Object Model, relatórios HTML, captura de screenshots em falhas E2E e workflow de CI no GitHub Actions.
+Projeto de automação de testes desenvolvido como solução para o desafio técnico de QA, contemplando testes de API e testes End-to-End (E2E), com foco em cobertura funcional, organização, reutilização de código e integração contínua.
 
-## Escopo
+## 1. Tecnologias utilizadas
 
-### Requisitos contemplados no repositório
+- **Node.js 22+**
+- **JavaScript (CommonJS)**
+- **Playwright Test** — automação e testes de API.
+- **Playwright** — automação de navegador.
+- **Cucumber / Gherkin** — especificação dos cenários E2E.
+- **Ajv + ajv-formats** — validação de schemas JSON.
+- **ESLint** — análise estática e padronização do código.
+- **Prettier** — formatação de código.
+- **Git e GitHub Actions** — versionamento e CI/CD.
 
-- **API:** GET, POST, PUT e DELETE; validações de status da resposta, content-type e body; cenários negativos.
-- **E2E de login:** login com sucesso, credenciais inválidas e credenciais vazias.
-- **E2E de checkout:** checkout com sucesso e validação de campos obrigatórios.
-- **CI:** workflow do GitHub Actions em pushes para `main`/`master` e pull requests.
-- **Relatórios:** relatórios HTML/JSON do Playwright e HTML/JSON do Cucumber.
-- **Screenshots:** captura automática de screenshots quando cenários Cucumber falham.
+## 2. Sistemas utilizados
 
-## Tecnologias utilizadas
+| Sistema            | Finalidade                                       |
+| ------------------ | ------------------------------------------------ |
+| Restful Booker API | Testes de API e ciclo de vida de reservas        |
+| Sauce Demo         | Testes funcionais de interface e fluxo de compra |
 
-- Node.js 22+ (LTS recomendado)
-- JavaScript (CommonJS)
-- Playwright Test e automação de navegador com Playwright
-- Cucumber.js / Gherkin
-- Git e GitHub Actions
+## 3. Pré-requisitos e instalação
 
-## Pré-requisitos
+- Node.js versão 22 ou superior.
+- npm.
+- Git.
 
-Instale o Node.js LTS, Git e um editor de código, como o VS Code. O Playwright instala um navegador Chromium local; não é necessário ter o Google Chrome instalado para executar a automação.
+### Clonar o repositório
 
-## Configuração
+```bash
+git clone https://github.com/Lequecemel/outsera-qa-automation.git
+cd outsera-qa-automation
+```
 
-1. Clone este repositório.
-2. Instale as dependências:
+### Instalar dependências
 
-   ```bash
-   npm ci
-   ```
+```bash
+npm ci
+```
 
-3. Instale o navegador Chromium:
+### Instalar navegador do Playwright
 
-   ```bash
-   npx playwright install chromium
-   ```
+```bash
+npx playwright install chromium
+```
 
-4. (Opcional) Copie `.env.example` para `.env` e personalize os valores. As credenciais padrão são destinadas exclusivamente ao site de treinamento Sauce Demo.
+### Configuração de ambiente
 
-## Executando os testes
+O projeto utiliza `dotenv` para carregar variáveis de ambiente.
+
+Caso necessário, crie um arquivo `.env` na raiz do projeto, seguindo o modelo disponibilizado em `.env.example`.
+
+## 4. Execução dos testes
+
+### Executar toda a suíte
+
+```bash
+npm test
+```
+
+O comando executa os testes de API e, em seguida, os testes E2E.
 
 ### Testes de API
 
@@ -50,105 +68,233 @@ Instale o Node.js LTS, Git e um editor de código, como o VS Code. O Playwright 
 npm run test:api
 ```
 
-O relatório HTML do Playwright é gerado em `reports/api-html/`. O resultado em JSON é salvo em `reports/api-results.json` (arquivos ignorados pelo Git).
-
-### Testes E2E com Cucumber
+### Testes E2E
 
 ```bash
 npm run test:e2e
 ```
 
-Para visualizar o navegador durante a execução:
+### Execução com navegador visível
 
 ```bash
+npm run test:api:headed
 npm run test:e2e:headed
 ```
 
-Os relatórios do Cucumber são gerados em `reports/`. Cenários que falharem tentam salvar screenshots de página inteira em `screenshots/`.
+### Execução seletiva por tags
 
-## Sistemas de demonstração utilizados
-
-- **API:** [Restful Booker](https://restful-booker.herokuapp.com)
-- **Aplicação web:** [Sauce Demo](https://www.saucedemo.com)
-
-Esses são ambientes públicos de demonstração. Disponibilidade, limites de requisições e comportamentos podem mudar; portanto, podem ocorrer falhas ocasionais relacionadas ao ambiente.
-
-## Estrutura de pastas
-
-```text
-.
-|-- .github/
-|   |-- workflows/
-|       |-- ci.yml
-|-- features/
-|   |-- checkout.feature
-|   |-- login.feature
-|-- pages/
-|   |-- CartPage.js
-|   |-- CheckoutPage.js
-|   |-- InventoryPage.js
-|   |-- LoginPage.js
-|-- reports/                 # Relatórios gerados localmente
-|   |-- api-html/
-|   |-- api-results.json
-|   |-- cucumber-report.html
-|   |-- cucumber-report.json
-|-- scripts/
-|   |-- open-cucumber-report.js
-|-- screenshots/              # Evidências geradas em falhas
-|-- step-definitions/
-|   |-- checkout.steps.js
-|   |-- login.steps.js
-|-- support/
-|   |-- hooks.js
-|   |-- world.js
-|-- tests/
-|   |-- api/
-|       |-- bookings.spec.js
-|       |-- health-check.spec.js
-|-- .env.example
-|-- .gitignore
-|-- cucumber.js
-|-- package.json
-|-- package-lock.json
-|-- playwright.config.js
-|-- README.md
-|-- README.pt-BR.md
+```bash
+npm run test:e2e:smoke
+npm run test:e2e:login
+npm run test:e2e:checkout
 ```
 
-## CI/CD
+### Qualidade e formatação
 
-O workflow definido em `.github/workflows/ci.yml` é executado em pushes para `main` ou `master` e em pull requests. Ele faz checkout do repositório, instala as dependências do Node.js usando `npm ci`, instala o Chromium, executa os testes de API e os cenários E2E com Cucumber e envia os relatórios e screenshots como artefatos do GitHub Actions, inclusive quando os testes falham. Os artefatos ficam disponíveis por 14 dias.
+```bash
+npm run lint
+npx prettier --check .
+```
 
-## Observações e limitações
+Para corrigir automaticamente problemas de lint:
 
-- Esta implementação é destinada a demonstração e testes; não deve ser utilizada contra serviços de produção.
-- O comportamento das respostas negativas da API pode variar. Se o serviço de demonstração compartilhado mudar seu contrato, ajuste as assertions com base na documentação atual da API e no comportamento observado.
-- O checkout de demonstração não processa pagamentos reais. Os testes validam apenas o fluxo de interface do site de exemplo, não a validação de cartões por um gateway de pagamento.
-- A suíte completa de testes foi executada localmente com sucesso. O workflow do GitHub Actions também foi executado e validado no runner do GitHub.
-- As evidências dos testes devem vir de execuções reais. Não apresente relatórios de exemplo ou fabricados como resultados reais.
+```bash
+npm run lint:fix
+```
 
-## Comandos úteis
+Para formatar os arquivos:
 
-| Comando | Finalidade |
-|---|---|
-| `npm run test:api` | Executa os testes de API e gera relatórios do Playwright |
-| `npm run test:e2e` | Executa os cenários Cucumber em modo headless |
-| `npm run test:e2e:headed` | Executa os cenários Cucumber com o navegador visível |
-| `npm run report:api` | Abre o relatório HTML do Playwright |
+```bash
+npm run format
+```
 
-## Checklist do desafio técnico
+## 5. Matriz de cobertura
 
-- [x] Cobertura de API para GET/POST/PUT/DELETE
-- [x] Cenários positivos e negativos de API
-- [x] Validação de status, headers e body das respostas
-- [x] Cenários E2E de login utilizando Gherkin
-- [x] Cenários E2E de checkout utilizando Gherkin
-- [x] Implementação do Page Object Model
-- [x] Relatórios HTML e JSON do Cucumber
-- [x] Relatórios HTML e JSON do Playwright
-- [x] Captura de screenshots em cenários E2E com falha
-- [x] Workflow de CI com GitHub Actions configurado
-- [x] Suíte completa de API e E2E executada localmente (8 testes de API e 5 cenários E2E aprovados)
-- [x] Execução do GitHub Actions validada
-- [x] Repositório publicado no GitHub
+A priorização considera impacto funcional, criticidade do fluxo e riscos de regressão.
+
+### API — Restful Booker
+
+| Cenário                                     | Prioridade | Automatizado |
+| ------------------------------------------- | ---------- | ------------ |
+| Health check da API                         | Alta       | Sim          |
+| GET — Listar reservas                       | Alta       | Sim          |
+| GET — Consultar reserva por ID              | Alta       | Sim          |
+| POST — Criar reserva                        | Alta       | Sim          |
+| PUT — Atualizar reserva completa            | Alta       | Sim          |
+| PATCH — Atualizar parcialmente uma reserva  | Alta       | Sim          |
+| DELETE — Excluir reserva com autenticação   | Alta       | Sim          |
+| GET — Consultar reserva inexistente         | Média      | Sim          |
+| POST — Criar reserva sem dados obrigatórios | Média      | Sim          |
+| PUT — Atualizar sem autenticação            | Alta       | Sim          |
+
+### E2E — Sauce Demo
+
+| Cenário                                            | Prioridade | Automatizado |
+| -------------------------------------------------- | ---------- | ------------ |
+| Login com credenciais válidas                      | Alta       | Sim          |
+| Login com credenciais inválidas                    | Alta       | Sim          |
+| Login com usuário bloqueado                        | Alta       | Sim          |
+| Login com campos vazios                            | Média      | Sim          |
+| Finalização de compra com sucesso                  | Alta       | Sim          |
+| Checkout sem preenchimento dos campos obrigatórios | Alta       | Sim          |
+
+**Total: 16 casos automatizados — 10 de API e 6 E2E.**
+
+## 6. Estratégia e decisões técnicas
+
+### Testes de API
+
+- Utilização do Playwright Test para requisições HTTP.
+- Cobertura dos métodos GET, POST, PUT, PATCH e DELETE.
+- Validação de status HTTP, conteúdo e comportamento das respostas.
+- Validação estrutural de respostas com JSON Schema e Ajv.
+- Fixtures para criação e autenticação de reservas.
+- Limpeza dos dados criados durante os testes, utilizando teardown com `finally`.
+
+A utilização de fixtures permite centralizar pré-condições e reduzir dependências entre cenários.
+
+### Testes E2E
+
+- Utilização de Cucumber e Gherkin para especificação legível dos cenários.
+- Page Object Model (POM) para centralizar seletores e ações da interface.
+- Uso de Background para pré-condições compartilhadas.
+- Uso de Scenario Outline para cenários com diferentes combinações de dados.
+- Tags para execução seletiva dos testes.
+- Contextos e páginas isolados por cenário.
+
+O navegador é inicializado uma única vez por execução e encerrado ao final da suíte, reduzindo o custo de inicialização sem compartilhar o estado da sessão entre cenários.
+
+### Evidências e relatórios
+
+- Playwright gera relatórios HTML e JSON para os testes de API.
+- Cucumber gera relatórios HTML e JSON para os testes E2E.
+- Screenshots são capturados e anexados ao relatório quando um cenário E2E falha.
+
+### Integração contínua — GitHub Actions
+
+O workflow está organizado em jobs independentes:
+
+| Job          | Responsabilidade                                           |
+| ------------ | ---------------------------------------------------------- |
+| API Tests    | Executar os testes de API                                  |
+| E2E Tests    | Executar os testes de interface                            |
+| Code Quality | Executar ESLint e verificar Prettier                       |
+| Test Summary | Consolidar os resultados e publicar resumo no Pull Request |
+
+Os jobs de API, E2E e qualidade de código executam de forma independente.
+
+Os relatórios são disponibilizados como artefatos do GitHub Actions, com retenção configurada de 14 dias.
+
+O resumo do Pull Request apresenta os resultados das etapas de validação.
+
+## 7. Estrutura do projeto
+
+```text
+outsera-qa-automation/
+│
+├── .github/
+│   └── workflows/
+│       └── ci.yml
+│
+├── features/
+│   ├── login.feature
+│   └── checkout.feature
+│
+├── pages/
+│   ├── LoginPage.js
+│   ├── InventoryPage.js
+│   ├── CartPage.js
+│   └── CheckoutPage.js
+│
+├── scripts/
+│   └── open-cucumber-report.js
+│
+├── step-definitions/
+│   ├── login.steps.js
+│   └── checkout.steps.js
+│
+├── support/
+│   ├── hooks.js
+│   └── world.js
+│
+├── tests/
+│   └── api/
+│       ├── health-check.spec.js
+│       ├── bookings.spec.js
+│       └── schemas/
+│           ├── booking.schema.js
+│           └── validate-schema.js
+│
+├── cucumber.js
+├── eslint.config.js
+├── playwright.config.js
+├── package.json
+├── package-lock.json
+└── README.md
+```
+
+Os diretórios de relatórios e resultados são gerados durante a execução dos testes.
+
+## 8. Resultados da execução local
+
+Última validação local:
+
+| Verificação   | Resultado       |
+| ------------- | --------------- |
+| ESLint        | Aprovado        |
+| Prettier      | Aprovado        |
+| Testes de API | 10/10 aprovados |
+| Cenários E2E  | 6/6 aprovados   |
+| Steps E2E     | 23/23 aprovados |
+
+**Resultado geral: todos os testes e verificações locais passaram.**
+
+A execução remota do GitHub Actions foi validada com sucesso no Pull Request. Todos os jobs (API Tests, E2E Tests, Code Quality e Test Summary) finalizaram com sucesso.
+
+## 9. Limitações e melhorias futuras
+
+Com mais tempo disponível, algumas evoluções poderiam ampliar a robustez e a abrangência da solução:
+
+- Ampliar os testes negativos e de borda da API.
+- Expandir a validação de contratos e schemas.
+- Adicionar cenários de acessibilidade e responsividade.
+- Avaliar execução cross-browser.
+- Aprimorar evidências e logs para facilitar análise de falhas.
+- Expandir métricas de execução, estabilidade e cobertura.
+- Avaliar testes de performance e carga.
+- Evoluir a estratégia de paralelização conforme o crescimento da suíte.
+
+## 10. Comandos úteis
+
+| Objetivo                 | Comando                     |
+| ------------------------ | --------------------------- |
+| Executar todos os testes | `npm test`                  |
+| Executar API             | `npm run test:api`          |
+| Executar E2E             | `npm run test:e2e`          |
+| Executar smoke           | `npm run test:e2e:smoke`    |
+| Executar login           | `npm run test:e2e:login`    |
+| Executar checkout        | `npm run test:e2e:checkout` |
+| Validar lint             | `npm run lint`              |
+| Validar formatação       | `npx prettier --check .`    |
+| Corrigir lint            | `npm run lint:fix`          |
+| Formatar arquivos        | `npm run format`            |
+
+## 11. Checklist de entrega
+
+- [x] Repositório Git público.
+- [x] Instruções de instalação e execução.
+- [x] Testes de API automatizados.
+- [x] Testes E2E automatizados.
+- [x] Matriz de cobertura e priorização.
+- [x] Page Object Model.
+- [x] Validação de schemas.
+- [x] Fixtures e limpeza de dados.
+- [x] Relatórios e evidências.
+- [x] Pipeline CI/CD configurado.
+- [x] ESLint e Prettier configurados.
+- [x] Suíte completa validada localmente.
+- [x] Execução final do GitHub Actions validada remotamente.
+
+---
+
+**Projeto desenvolvido como demonstração de estratégia de qualidade, automação de testes, organização de código e integração contínua.**

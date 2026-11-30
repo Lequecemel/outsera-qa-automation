@@ -1,9 +1,8 @@
+const { test, expect } = require("@playwright/test");
 
-const { test, expect } = require('@playwright/test');
-
-test('Deve acessar a API com sucesso', async ({ request }) => {
+test("Deve acessar a API com sucesso", async ({ request }) => {
   const response = await request.get(
-    'https://restful-booker.herokuapp.com/booking'
+    "https://restful-booker.herokuapp.com/booking",
   );
 
   expect(response.status()).toBe(200);
@@ -12,6 +11,6 @@ test('Deve acessar a API com sucesso', async ({ request }) => {
 
   expect(Array.isArray(body)).toBeTruthy();
 
-  console.log('Status recebido:', response.status());
-  console.log('Quantidade de reservas:', body.length);
+  console.log("Status recebido:", response.status());
+  console.log("Quantidade de reservas:", body.length);
 });

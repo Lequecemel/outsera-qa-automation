@@ -1,4 +1,3 @@
-
 name: QA Automation CI
 
 on:
@@ -6,8 +5,13 @@ on:
     branches: [main, master]
   pull_request:
 
+permissions:
+  contents: read
+  pull-requests: write
+
 jobs:
-  automated-tests:
+  api-tests:
+    name: API Tests
     runs-on: ubuntu-latest
 
     steps:
@@ -23,23 +27,110 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Install Playwright browsers
-        run: npx playwright install --with-deps chromium
-
       - name: Run API tests
         run: npm run test:api
 
-      - name: Run Cucumber E2E scenarios
-        run: npm run test:e2e
-
-      - name: Upload reports and screenshots
+      - name: Upload API reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: qa-test-reports
+          name: api-test-reports
           path: |
-            reports/
-            playwright-report/
-            screenshots/
+            reports/api-html/
+            reports/api-results.json
           if-no-files-found: warn
           retention-days: 14
+
+  e2e-tests:
+    name: E2E Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run E2E tests
+        run: npm run test:e2e
+
+      - name: Upload E2E reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-test-reports
+          path: |
+            reports/cucumber-report.html
+            reports/cucumber-report.json
+          if-no-files-found: warn
+          retention-days: 14
+
+  test-summary:
+    name: Test Summary
+    runs-on: ubuntu-latest
+    needs: [api-tests, e2e-tests]
+    if: always() && github.event_name == 'pull_request'
+
+    steps:
+      - name: Publish PR summary
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const apiResult = '${{ needs.api-tests.result }}';
+            const e2eResult = '${{ needs.e2e-tests.result }}';
+
+            const status = result =>
+              result === 'success' ? '✅ Passed' : '❌ Failed';
+
+            const body = [
+              '## QA Automation Test Summary',
+              '',
+              '| Test Suite | Result |',
+              '|---|---|',
+              `| API Tests | ${status(apiResult)} |`,
+              `| E2E Tests | ${status(e2eResult)} |`,
+              '',
+              `**Overall:** ${apiResult === 'success' && e2eResult === 'success' ? '✅ All test jobs passed' : '❌ One or more test jobs failed'}`,
+              '',
+              'Check the workflow run for detailed reports and artifacts.'
+            ].join('\n');
+
+            const { owner, repo } = context.repo;
+            const issue_number = context.issue.number;
+
+            const { data: comments } = await github.rest.issues.listComments({
+              owner,
+              repo,
+              issue_number
+            });
+
+            const existingComment = comments.find(comment =>
+              comment.user.type === 'Bot' &&
+              comment.body.includes('QA Automation Test Summary')
+            );
+
+            if (existingComment) {
+              await github.rest.issues.updateComment({
+                owner,
+                repo,
+                comment_id: existingComment.id,
+                body
+              });
+            } else {
+              await github.rest.issues.createComment({
+                owner,
+                repo,
+                issue_number,
+                body
+              });
+            }
